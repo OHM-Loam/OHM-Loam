@@ -76,11 +76,10 @@
   </div>
 </div>
 
+<section class="hero">
+  <a href="images/crankbros_1.webp" class="glightbox" data-gallery="crankbro"><img src="images/crankbros_1.webp" alt="Crank"></a>
+</section>
 <main class="sheet">
-  <figure class="plate p1">
-    <a href="images/crankbros_1.webp" class="glightbox" data-gallery="crankbro"><img src="images/crankbros_1.webp" alt="Crank" loading="lazy"></a>
-    <figcaption>01 &middot; Crank</figcaption>
-  </figure>
   <figure class="plate p2">
     <a href="images/4600730672_57847acdf5_b_2026_01_11.webp" class="glightbox" data-gallery="a"><img src="images/4600730672_57847acdf5_b_2026_01_11.webp" alt="Wool" loading="lazy"></a>
     <figcaption>02 &middot; Wool</figcaption>
@@ -121,16 +120,16 @@
     <a href="images/earls2.webp" class="glightbox" data-gallery="Earls"><img src="images/earls2.webp" alt="Earl’s: Porsche" loading="lazy"></a>
     <figcaption>11 &middot; Earl’s: Porsche</figcaption>
   </figure>
-    <figure class="plate p9">
-    <a href="images/tulip_1.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_1.webp" alt="Tulips in a bunch" loading="lazy"></a>
+  <figure class="plate p9">
+    <a href="images/tulip_1.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_1.webp" alt="Tulips 1" loading="lazy"></a>
     <figcaption>12 &middot; Tulips I</figcaption>
   </figure>
   <figure class="plate p10">
-    <a href="images/tulip_2.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_2.webp" alt="Centre of a tulip" loading="lazy"></a>
+    <a href="images/tulip_2.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_2.webp" alt="Tulips 2" loading="lazy"></a>
     <figcaption>13 &middot; Tulips II</figcaption>
   </figure>
   <figure class="plate p11">
-    <a href="images/tulip_3.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_3.webp" alt="Tulip petals" loading="lazy"></a>
+    <a href="images/tulip_3.webp" class="glightbox" data-gallery="Tulip"><img src="images/tulip_3.webp" alt="Tulips 3" loading="lazy"></a>
     <figcaption>14 &middot; Tulips III</figcaption>
   </figure>
 </main>
@@ -272,5 +271,14 @@ if (typeof GLightbox !== 'undefined') {
 });
 </script>
 </div>
+<script>
+// photos "inhale" as they scroll into view
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.plate').forEach(p => { p.classList.add('breathe'); seen.observe(p); });
+}
+</script>
 </body>
 </html>
