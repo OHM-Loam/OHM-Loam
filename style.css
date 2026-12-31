@@ -671,3 +671,14 @@ body.glightbox-is-active .site-header {
   display: block;
   cursor: pointer;
 }
+
+/* Flex */
+@media (max-width: 700px) {
+  .project-hub { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 1.5rem; }
+  .project-hub a, .project-hub a.wide, .project-hub a.video-locked { grid-column: auto; width: 100%; height: 100%; }
+  .project-hub a:nth-child(even), .project-hub a:nth-child(even):hover,
+  .project-hub a.video-locked, .project-hub a.video-locked:nth-child(even) { transform: none !important; }
+  .project-hub .spacer { display: none; }
+  .editorial-grid { flex-direction: column; margin: 3rem auto; gap: 3rem; padding: 0 1.5rem; }
+  .grid-item.side, .grid-item.featured { width: 100%; }
+}
